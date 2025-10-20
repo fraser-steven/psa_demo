@@ -1,0 +1,37 @@
+<h1>PSA Player Rankings</h1>
+
+<form method="get" action="/" data-turbo-frame="players">
+  <input type="text" name="query" placeholder="Search by name or country" 
+         value="<%= params[:query] %>" 
+         oninput="this.form.requestSubmit()">
+</form>
+
+<div data-controller="filter">
+  <button type="button" data-action="filter#filterTop5">Top 5</button>
+  <button type="button" data-action="filter#showAll">Show All</button>
+
+  <turbo-frame id="players">
+    <table>
+      <thead>
+        <tr>
+          <th>Ranking</th>
+          <th>Name</th>
+          <th>Country</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @players.each do |player| %>
+          <tr data-filter-target="tableRow">
+            <td><%= player.ranking %></td>
+            <td><%= link_to player.name, player_path(player) %></td>
+            <td><%= player.country %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </turbo-frame>
+</div>
+
+<p style="margin-top:20px;">
+  <%= link_to "Compare Players", new_comparison_path %>
+</p>
