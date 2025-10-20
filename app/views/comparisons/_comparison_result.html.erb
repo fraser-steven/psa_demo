@@ -1,13 +1,260 @@
-<h2><%= player1.name %> vs <%= player2.name %></h2>
+<div class="comparison-result-container">
+  <h2 class="comparison-title">
+    <span class="player-name"><%= player1.name %></span>
+    <span class="vs">vs</span>
+    <span class="player-name"><%= player2.name %></span>
+  </h2>
 
-<p><%= analysis.to_s.strip %></p>
-
-<div style="margin-top:1em;">
-  <label>Predicted chance for <%= player1.name %>:</label>
-  <div style="background:#ddd;width:100%;height:20px;border-radius:4px;overflow:hidden;">
-    <div style="background:#4caf50;width:<%= confidence %>%;height:100%;transition:width 0.5s;"></div>
+  <div class="player-stats-container">
+    <!-- Player 1 Stats -->
+    <div class="player-stats">
+      <div class="player-card">
+        <div class="player-info">
+          <h3><%= player1.name %></h3>
+          <div class="player-meta">
+            <span class="player-ranking">Rank: #<%= player1.ranking %></span>
+            <span class="player-country"><%= player1.country %> <%= country_flag_emoji(player1.country) %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Prediction Badge -->
+    <div class="prediction-badge">
+      <div class="prediction-value"><%= confidence %>%</div>
+      <div class="prediction-label">Chance</div>
+    </div>
+    
+    <!-- Player 2 Stats -->
+    <div class="player-stats">
+      <div class="player-card">
+        <div class="player-info">
+          <h3><%= player2.name %></h3>
+          <div class="player-meta">
+            <span class="player-ranking">Rank: #<%= player2.ranking %></span>
+            <span class="player-country"><%= player2.country %> <%= country_flag_emoji(player2.country) %></span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <p><%= confidence %>% confidence</p>
+
+  <!-- Analysis Section -->
+  <div class="analysis-section">
+    <h3 class="section-title">Analysis</h3>
+    <div class="analysis-content">
+      <%= simple_format(analysis.to_s.strip) %>
+    </div>
+  </div>
+  
+  <!-- Confidence Bar -->
+  <div class="confidence-bar-container">
+    <div class="player-labels">
+      <div class="player1-label"><%= player1.name %></div>
+      <div class="player2-label"><%= player2.name %></div>
+    </div>
+    <div class="confidence-bar-wrapper">
+      <div class="confidence-bar">
+        <div class="player1-chance" style="width:<%= confidence %>%"></div>
+        <div class="player2-chance" style="width:<%= 100 - confidence %>%"></div>
+      </div>
+      <div class="confidence-marker" style="left:50%"></div>
+    </div>
+    <div class="confidence-values">
+      <span><%= confidence %>%</span>
+      
+    </div>
+  </div>
+  
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <%= link_to "Compare Different Players", new_comparison_path, class: "btn btn-primary", data: { turbo_frame: "_top" } %>
+    <%= link_to "Back to Rankings", root_path, class: "btn btn-secondary", data: { turbo_frame: "_top" } %>
+  </div>
 </div>
 
-<%= link_to "Try another comparison", new_comparison_path, data: { turbo_frame: "_top" } %>
+<style>
+  .comparison-result-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .comparison-title {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #2d3748;
+  }
+  
+  .comparison-title .vs {
+    display: inline-block;
+    margin: 0 0.75rem;
+    color: #718096;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .player-stats-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .player-stats {
+    flex: 1;
+  }
+  
+  .player-card {
+    padding: 1rem;
+    background-color: #f8fafc;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .player-info h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: #1a202c;
+  }
+  
+  .player-meta {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
+    color: #64748b;
+  }
+  
+  .player-meta span {
+    margin-bottom: 0.25rem;
+  }
+  
+  .prediction-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 50%;
+    margin: 0 1rem;
+  }
+  
+  .prediction-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .prediction-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .analysis-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    border-radius: 6px;
+    border-left: 4px solid #3b82f6;
+  }
+  
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: #2d3748;
+  }
+  
+  .analysis-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4a5568;
+  }
+  
+  .analysis-content p {
+    margin-bottom: 1rem;
+  }
+  
+  .confidence-bar-container {
+    margin-bottom: 2rem;
+  }
+  
+  .player-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  
+  .player1-label {
+    color: #3b82f6;
+  }
+  
+  .player2-label {
+    color: #f59e0b;
+    text-align: right;
+  }
+  
+  .confidence-bar-wrapper {
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+  
+  .confidence-bar-wrapper {
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+  
+  .confidence-bar {
+    display: flex;
+    height: 24px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .player1-chance {
+    background-color: #3b82f6;
+    transition: width 0.5s ease-out;
+  }
+  
+  .player2-chance {
+    background-color: #f59e0b;
+    transition: width 0.5s ease-out;
+  }
+  
+  .confidence-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%);
+  }
+  
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  
+  @media (max-width: 640px) {
+    .player-stats-container {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .prediction-badge {
+      margin: 1rem 0;
+    }
+  }
+</style>

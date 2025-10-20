@@ -9,4 +9,14 @@ Player.create([
   { name: "Victor Crouin", country: "France", ranking: 9 },
   { name: "Youssef Ibrahim", country: "Egypt", ranking: 10 },
   { name: "Karim Gawad", country: "Egypt", ranking: 5 },
+  { name: "Aly Abou Eleinen", country: "Egypt", ranking: 11 },
+  { name: "Eain Yow Ng", country: "Malaysia", ranking: 12 },
+  { name: "Leonel Cardenas", country: "Mexico", ranking: 13 },
+  { name: "Faras Dessouky", country: "Egypt", ranking: 14 },
+  { name: "Mohamad Zakaria", country: "Egypt", ranking: 15 },
+  { name: "Jonah Byrant", country: "England", ranking: 16 },
+  { name: "Dimitri Steinmann", country: "Switzerland", ranking: 17 },
+  { name: "Baptiste Masotti", country: "France", ranking: 18 },
+  { name: "Gregoire Marche", country: "France", ranking: 19 },
+  { name: "Abdulla Mohd Al-Tamini", country: "Qatar", ranking: 20 }
 ])
