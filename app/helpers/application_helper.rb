@@ -47,4 +47,7 @@ module ApplicationHelper
         "" # Return empty string if country not found
       end
     end
+    def current_page?(path)
+      request.path == path
+    end
   end

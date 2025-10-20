@@ -1,16 +1,36 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Connects to data-controller="filter"
 export default class extends Controller {
-  static targets = ["tableRow"]
-
-  filterTop5() {
-    this.tableRowTargets.forEach((row, index) => {
-      row.style.display = index < 5 ? "" : "none"
-    })
+  static targets = ["tableRow", "top5Button", "allButton"]
+  
+  connect() {
+    // Initialize with "All Players" selected
+    this.showAll()
   }
-
+  
+  filterTop5() {
+    // Show only top 5 players
+    this.tableRowTargets.forEach((row, index) => {
+      if (index < 5) {
+        row.style.display = ""
+      } else {
+        row.style.display = "none"
+      }
+    })
+    
+    // Update button states
+    this.top5ButtonTarget.classList.add("active")
+    this.allButtonTarget.classList.remove("active")
+  }
+  
   showAll() {
-    this.tableRowTargets.forEach((row) => row.style.display = "")
+    // Show all players
+    this.tableRowTargets.forEach(row => {
+      row.style.display = ""
+    })
+    
+    // Update button states
+    this.top5ButtonTarget.classList.remove("active")
+    this.allButtonTarget.classList.add("active")
   }
 }

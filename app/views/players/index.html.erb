@@ -21,8 +21,8 @@
 
   <div class="filter-container" data-controller="filter">
     <div class="filter-buttons">
-      <button type="button" data-action="filter#filterTop5" class="filter-btn">Top 5</button>
-      <button type="button" data-action="filter#showAll" class="filter-btn active">All Players</button>
+      <button type="button" data-action="filter#filterTop5" data-filter-target="top5Button" class="filter-btn">Top 5</button>
+      <button type="button" data-action="filter#showAll" data-filter-target="allButton" class="filter-btn active">All Players</button>
     </div>
 
     <turbo-frame id="players" class="players-table-container">
@@ -202,19 +202,6 @@
     border-radius: 50%;
     font-weight: 600;
   }
-  
-  /* Remove the special styling for top players */
-  /*
-  tr:nth-child(1) .rank-badge {
-    background-color: #fcd34d;
-    color: #92400e;
-  }
-  
-  tr:nth-child(2) .rank-badge, tr:nth-child(3) .rank-badge {
-    background-color: #e2e8f0;
-    color: #475569;
-  }
-  */
   
   .country-cell {
     display: flex;
