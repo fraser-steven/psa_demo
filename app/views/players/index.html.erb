@@ -1,7 +1,6 @@
 <div class="container">
   <header class="page-header">
     <h1>PSA Player Rankings</h1>
-    <%= link_to "Compare Players", new_comparison_path, class: "btn btn-primary" %>
   </header>
 
   <div class="search-container">
@@ -41,7 +40,6 @@
               <td><%= link_to player.name, player_path(player), class: "player-link" %></td>
               <td>
                 <div class="country-cell">
-                  <%= player.country %>
                   <% if player.country.present? %>
                     <span class="country-flag"><%= country_flag_emoji(player.country) %></span>
                   <% end %>

@@ -1,260 +1,265 @@
-<div class="comparison-result-container">
-  <h2 class="comparison-title">
-    <span class="player-name"><%= player1.name %></span>
-    <span class="vs">vs</span>
-    <span class="player-name"><%= player2.name %></span>
-  </h2>
-
-  <div class="player-stats-container">
-    <!-- Player 1 Stats -->
-    <div class="player-stats">
-      <div class="player-card">
-        <div class="player-info">
-          <h3><%= player1.name %></h3>
-          <div class="player-meta">
-            <span class="player-ranking">Rank: #<%= player1.ranking %></span>
-            <span class="player-country"><%= player1.country %> <%= country_flag_emoji(player1.country) %></span>
-          </div>
+<div class="match-analysis">
+  <div class="player-comparison">
+    <div class="player player-left">
+      <div class="player-info">
+        <div class="player-name"><%= player1.name %></div>
+        <div class="player-meta">
+          <div class="player-rank">Rank #<%= player1.ranking %></div>
+          <div class="player-country"><%= player1.country %> <%= country_flag_emoji(player1.country) %></div>
         </div>
       </div>
     </div>
     
-    <!-- Prediction Badge -->
-    <div class="prediction-badge">
-      <div class="prediction-value"><%= confidence %>%</div>
-      <div class="prediction-label">Chance</div>
+    <div class="vs-container">
+      <div class="win-probability">
+        <div class="probability-value"><%= confidence %>%</div>
+      </div>
     </div>
     
-    <!-- Player 2 Stats -->
-    <div class="player-stats">
-      <div class="player-card">
-        <div class="player-info">
-          <h3><%= player2.name %></h3>
-          <div class="player-meta">
-            <span class="player-ranking">Rank: #<%= player2.ranking %></span>
-            <span class="player-country"><%= player2.country %> <%= country_flag_emoji(player2.country) %></span>
-          </div>
+    <div class="player player-right">
+      <div class="player-info">
+        <div class="player-name"><%= player2.name %></div>
+        <div class="player-meta">
+          <div class="player-rank">Rank #<%= player2.ranking %></div>
+          <div class="player-country"><%= player2.country %> <%= country_flag_emoji(player2.country) %></div>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Analysis Section -->
-  <div class="analysis-section">
-    <h3 class="section-title">Analysis</h3>
+  
+  <div class="win-probability-bar">
+    <div class="probability-meter">
+      <div class="probability-fill" style="width: <%= confidence %>%"></div>
+      <div class="probability-marker"></div>
+    </div>
+    <div class="probability-labels">
+      <div class="player1-chance"><%= confidence %>%</div>
+      <div class="player2-chance"><%= 100 - confidence %>%</div>
+    </div>
+  </div>
+  
+  <div class="analysis-box">
+    <h3 class="analysis-title">Match Analysis</h3>
     <div class="analysis-content">
       <%= simple_format(analysis.to_s.strip) %>
     </div>
   </div>
   
-  <!-- Confidence Bar -->
-  <div class="confidence-bar-container">
-    <div class="player-labels">
-      <div class="player1-label"><%= player1.name %></div>
-      <div class="player2-label"><%= player2.name %></div>
-    </div>
-    <div class="confidence-bar-wrapper">
-      <div class="confidence-bar">
-        <div class="player1-chance" style="width:<%= confidence %>%"></div>
-        <div class="player2-chance" style="width:<%= 100 - confidence %>%"></div>
-      </div>
-      <div class="confidence-marker" style="left:50%"></div>
-    </div>
-    <div class="confidence-values">
-      <span><%= confidence %>%</span>
-      
-    </div>
-  </div>
-  
-  <!-- Action Buttons -->
   <div class="action-buttons">
-    <%= link_to "Compare Different Players", new_comparison_path, class: "btn btn-primary", data: { turbo_frame: "_top" } %>
-    <%= link_to "Back to Rankings", root_path, class: "btn btn-secondary", data: { turbo_frame: "_top" } %>
+    <%= link_to "New Comparison", new_comparison_path, class: "action-button primary", data: { turbo_frame: "_top" } %>
   </div>
 </div>
 
 <style>
-  .comparison-result-container {
+  .match-analysis {
     background-color: white;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     padding: 2rem;
-    margin-top: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
   }
   
-  .comparison-title {
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    color: #2d3748;
-  }
-  
-  .comparison-title .vs {
-    display: inline-block;
-    margin: 0 0.75rem;
-    color: #718096;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  
-  .player-stats-container {
+  .player-comparison {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2rem;
   }
   
-  .player-stats {
+  .player {
     flex: 1;
+    max-width: 40%;
   }
   
-  .player-card {
-    padding: 1rem;
-    background-color: #f8fafc;
-    border-radius: 6px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  .player-left {
+    text-align: left;
   }
   
-  .player-info h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin: 0 0 0.5rem 0;
+  .player-right {
+    text-align: right;
+  }
+  
+  .player-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
     color: #1a202c;
   }
   
   .player-meta {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.5;
+  }
+  
+  .player-country {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: flex-start;
+  }
+  
+  .player-right .player-country {
+    justify-content: flex-end;
+  }
+  
+  .vs-container {
+    position: relative;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    padding: 0 1rem;
+  }
+  
+  .win-probability {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.5);
+    padding: 0.5rem;
+  }
+  
+  .probability-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .probability-label {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+    opacity: 0.9;
+  }
+  
+  .win-probability-bar {
+    margin-bottom: 2rem;
+  }
+  
+  .probability-meter {
+    position: relative;
+    height: 8px;
+    background-color: #f0f4f8;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  
+  .probability-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1e40af, #3b82f6);
+    border-radius: 4px 0 0 4px;
+    transition: width 0.5s ease;
+  }
+  
+  .probability-marker {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: 50%;
+    width: 2px;
+    background-color: rgba(0, 0, 0, 0.2);
+    transform: translateX(-50%);
+  }
+  
+  .probability-labels {
+    display: flex;
+    justify-content: space-between;
     font-size: 0.875rem;
     color: #64748b;
   }
   
-  .player-meta span {
-    margin-bottom: 0.25rem;
-  }
-  
-  .prediction-badge {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 80px;
-    height: 80px;
-    background-color: #3b82f6;
-    color: white;
-    border-radius: 50%;
-    margin: 0 1rem;
-  }
-  
-  .prediction-value {
-    font-size: 1.5rem;
-    font-weight: 700;
-  }
-  
-  .prediction-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  
-  .analysis-section {
-    margin-bottom: 2rem;
-    padding: 1.5rem;
+  .analysis-box {
     background-color: #f8fafc;
-    border-radius: 6px;
-    border-left: 4px solid #3b82f6;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
   }
   
-  .section-title {
-    font-size: 1.25rem;
+  .analysis-title {
+    font-size: 1.125rem;
     font-weight: 600;
-    margin: 0 0 1rem 0;
-    color: #2d3748;
+    color: #1e293b;
+    margin-top: 0;
+    margin-bottom: 1rem;
   }
   
   .analysis-content {
     font-size: 1rem;
     line-height: 1.6;
-    color: #4a5568;
+    color: #334155;
   }
   
   .analysis-content p {
     margin-bottom: 1rem;
   }
   
-  .confidence-bar-container {
-    margin-bottom: 2rem;
-  }
-  
-  .player-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-  
-  .player1-label {
-    color: #3b82f6;
-  }
-  
-  .player2-label {
-    color: #f59e0b;
-    text-align: right;
-  }
-  
-  .confidence-bar-wrapper {
-    position: relative;
-    margin-bottom: 0.5rem;
-  }
-  
-  .confidence-bar-wrapper {
-    position: relative;
-    margin-bottom: 0.5rem;
-  }
-  
-  .confidence-bar {
-    display: flex;
-    height: 24px;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  
-  .player1-chance {
-    background-color: #3b82f6;
-    transition: width 0.5s ease-out;
-  }
-  
-  .player2-chance {
-    background-color: #f59e0b;
-    transition: width 0.5s ease-out;
-  }
-  
-  .confidence-marker {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 2px;
-    background-color: rgba(0, 0, 0, 0.3);
-    transform: translateX(-50%);
+  .analysis-content p:last-child {
+    margin-bottom: 0;
   }
   
   .action-buttons {
     display: flex;
     justify-content: center;
     gap: 1rem;
-    margin-top: 2rem;
+  }
+  
+  .action-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .action-button.primary {
+    background-color: #3b82f6;
+    color: white;
+  }
+  
+  .action-button.primary:hover {
+    background-color: #1e40af;
+  }
+  
+  .action-button.secondary {
+    background-color: #f1f5f9;
+    color: #334155;
+  }
+  
+  .action-button.secondary:hover {
+    background-color: #e2e8f0;
   }
   
   @media (max-width: 640px) {
-    .player-stats-container {
+    .player-comparison {
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.5rem;
     }
     
-    .prediction-badge {
-      margin: 1rem 0;
+    .player {
+      max-width: 100%;
+      text-align: center;
+    }
+    
+    .player-left, .player-right {
+      text-align: center;
+    }
+    
+    .player-right .player-country, 
+    .player-left .player-country {
+      justify-content: center;
     }
   }
 </style>

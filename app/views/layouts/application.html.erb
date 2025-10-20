@@ -9,10 +9,90 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     
+    <style>
+      body { 
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+        margin: 0; 
+        padding: 0; 
+        background-color: #f8fafc; 
+        color: #334155; 
+      }
+      
+      .navbar {
+        background-color: #002c37;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+      
+      .logo {
+        height: 40px;
+        width: auto;
+      }
+      
+      .logo-text {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-left: 0.75rem;
+      }
+      
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      
+      .nav-link {
+        color: #a3c3d0;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+        padding: 0.5rem 0;
+        transition: color 0.15s ease;
+        opacity: 0.8;
+      }
+      
+      .nav-link:hover {
+        color: #ffffff;
+        opacity: 1;
+      }
+      
+      .nav-link.active {
+        color: #ffffff;
+        opacity: 1;
+        border-bottom: 2px solid #ffffff;
+      }
+      
+      .page-content {
+        padding-top: 1rem;
+      }
+    </style>
+    
     <%= yield :styles if content_for?(:styles) %>
   </head>
 
   <body>
-    <%= yield %>
+    <nav class="navbar">
+      <div class="logo-container">
+        <%= link_to root_path, class: "logo-link" do %>
+          <%= image_tag "logo.jpeg", alt: "PSA Demo Logo", class: "logo" %>
+         <% end %>
+      </div>
+      <div class="nav-links">
+        <%= link_to "Rankings", root_path, class: "nav-link #{current_page?(root_path) ? 'active' : ''}" %>
+        <%= link_to "Compare Players", new_comparison_path, class: "nav-link #{current_page?(new_comparison_path) ? 'active' : ''}" %>
+      </div>
+    </nav>
+    
+    <div class="page-content">
+      <%= yield %>
+    </div>
   </body>
 </html>
