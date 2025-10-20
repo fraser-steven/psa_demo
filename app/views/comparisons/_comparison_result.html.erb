@@ -1,0 +1,13 @@
+<h2><%= player1.name %> vs <%= player2.name %></h2>
+
+<p><%= analysis.to_s.strip %></p>
+
+<div style="margin-top:1em;">
+  <label>Predicted chance for <%= player1.name %>:</label>
+  <div style="background:#ddd;width:100%;height:20px;border-radius:4px;overflow:hidden;">
+    <div style="background:#4caf50;width:<%= confidence %>%;height:100%;transition:width 0.5s;"></div>
+  </div>
+  <p><%= confidence %>% confidence</p>
+</div>
+
+<%= link_to "Try another comparison", new_comparison_path, data: { turbo_frame: "_top" } %>
