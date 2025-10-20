@@ -69,7 +69,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem 'ruby-openai', '~> 3.0'
+gem 'ruby-openai', '~> 8.3'
 
 gem "hotwire-rails"
 
