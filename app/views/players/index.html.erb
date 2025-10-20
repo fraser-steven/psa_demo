@@ -3,53 +3,117 @@
     <h1>PSA Player Rankings</h1>
   </header>
 
-  <div class="search-container">
-    <form method="get" action="/" data-turbo-frame="players" class="search-form">
-      <div class="search-input-wrapper">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" name="query" placeholder="Search by name or country" 
-              value="<%= params[:query] %>" 
-              oninput="this.form.requestSubmit()"
-              class="search-input">
-      </div>
-    </form>
-  </div>
-
-  <div class="filter-container" data-controller="filter">
-    <div class="filter-buttons">
-      <button type="button" data-action="filter#filterTop5" data-filter-target="top5Button" class="filter-btn">Top 5</button>
-      <button type="button" data-action="filter#showAll" data-filter-target="allButton" class="filter-btn active">All Players</button>
+  <div class="tabs-container" data-controller="tabs">
+    <div class="tabs">
+      <button type="button" data-tabs-target="tab" data-action="tabs#switchTab" data-tab-id="mens" class="tab active">Men's Rankings</button>
+      <button type="button" data-tabs-target="tab" data-action="tabs#switchTab" data-tab-id="womens" class="tab">Women's Rankings</button>
     </div>
-
-    <turbo-frame id="players" class="players-table-container">
-      <table class="players-table">
-        <thead>
-          <tr>
-            <th>Rank</th>
-            <th>Player</th>
-            <th>Country</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @players.each do |player| %>
-            <tr data-filter-target="tableRow">
-              <td class="rank-cell"><span class="rank-badge"><%= player.ranking %></span></td>
-              <td><%= link_to player.name, player_path(player), class: "player-link" %></td>
-              <td>
-                <div class="country-cell">
-                  <% if player.country.present? %>
-                    <span class="country-flag"><%= country_flag_emoji(player.country) %></span>
-                  <% end %>
-                </div>
-              </td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </turbo-frame>
+    
+    <div class="tab-content">
+      <div data-tabs-target="content" data-tab-id="mens" class="tab-pane active">
+        <div class="search-container">
+          <form method="get" action="/" data-turbo-frame="mens-players" class="search-form">
+            <div class="search-input-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" name="query" placeholder="Search by name or country" 
+                    value="<%= params[:mens_query] %>" 
+                    oninput="this.form.requestSubmit()"
+                    class="search-input">
+              <input type="hidden" name="gender" value="mens">
+            </div>
+          </form>
+        </div>
+      
+        <div class="filter-container" data-controller="filter">
+          <div class="filter-buttons">
+            <button type="button" data-action="filter#filterTop5" data-filter-target="top5Button" class="filter-btn">Top 5</button>
+            <button type="button" data-action="filter#showAll" data-filter-target="allButton" class="filter-btn active">All Players</button>
+          </div>
+      
+          <turbo-frame id="mens-players" class="players-table-container">
+            <table class="players-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Country</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @mens_players&.each do |player| %>
+                  <tr data-filter-target="tableRow">
+                    <td class="rank-cell"><span class="rank-badge"><%= player.ranking %></span></td>
+                    <td><%= link_to player.name, player_path(player), class: "player-link" %></td>
+                    <td>
+                      <div class="country-cell">
+                        <% if player.country.present? %>
+                          <span class="country-flag"><%= country_flag_emoji(player.country) %></span>
+                        <% end %>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </turbo-frame>
+        </div>
+      </div>
+      
+      <div data-tabs-target="content" data-tab-id="womens" class="tab-pane">
+        <div class="search-container">
+          <form method="get" action="/" data-turbo-frame="womens-players" class="search-form">
+            <div class="search-input-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" name="query" placeholder="Search by name or country" 
+                    value="<%= params[:womens_query] %>" 
+                    oninput="this.form.requestSubmit()"
+                    class="search-input">
+              <input type="hidden" name="gender" value="womens">
+            </div>
+          </form>
+        </div>
+      
+        <div class="filter-container" data-controller="filter">
+          <div class="filter-buttons">
+            <button type="button" data-action="filter#filterTop5" data-filter-target="top5Button" class="filter-btn">Top 5</button>
+            <button type="button" data-action="filter#showAll" data-filter-target="allButton" class="filter-btn active">All Players</button>
+          </div>
+      
+          <turbo-frame id="womens-players" class="players-table-container">
+            <table class="players-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Country</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @womens_players&.each do |player| %>
+                  <tr data-filter-target="tableRow">
+                    <td class="rank-cell"><span class="rank-badge"><%= player.ranking %></span></td>
+                    <td><%= link_to player.name, player_path(player), class: "player-link" %></td>
+                    <td>
+                      <div class="country-cell">
+                        <% if player.country.present? %>
+                          <span class="country-flag"><%= country_flag_emoji(player.country) %></span>
+                        <% end %>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </turbo-frame>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -76,6 +140,45 @@
     font-weight: 700;
     color: #2c3e50;
     margin: 0;
+  }
+  
+  .tabs-container {
+    margin-bottom: 2rem;
+  }
+  
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+  }
+  
+  .tab {
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+  }
+  
+  .tab:hover {
+    color: #334155;
+  }
+  
+  .tab.active {
+    color: #3b82f6;
+    border-bottom-color: #3b82f6;
+  }
+  
+  .tab-pane {
+    display: none;
+  }
+  
+  .tab-pane.active {
+    display: block;
   }
   
   .search-container {
