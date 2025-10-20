@@ -61,3 +61,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem 'ruby-openai', '~> 3.0'
+
+gem "hotwire-rails"
