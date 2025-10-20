@@ -46,7 +46,21 @@
                 <% @mens_players&.each do |player| %>
                   <tr data-filter-target="tableRow">
                     <td class="rank-cell"><span class="rank-badge"><%= player.ranking %></span></td>
-                    <td><%= link_to player.name, player_path(player), class: "player-link" %></td>
+                    <td>
+                      <a href="#" 
+                      class="player-link"
+                      data-controller="modal"
+                      data-action="modal#open"
+                      data-modal-id-value="<%= player.id %>"
+                      data-modal-name-value="<%= player.name %>"
+                      data-modal-ranking-value="<%= player.ranking %>"
+                      data-modal-country-value="<%= player.country %>"
+                      data-modal-flag-value="<%= country_flag_emoji(player.country) %>"
+                      data-modal-win-rate-value="<%= player.win_rate %>"
+                      data-modal-recent-form-value="<%= player.recent_form %>">
+                      <%= player.name %>
+                    </a>
+                    </td>
                     <td>
                       <div class="country-cell">
                         <% if player.country.present? %>
@@ -98,7 +112,21 @@
                 <% @womens_players&.each do |player| %>
                   <tr data-filter-target="tableRow">
                     <td class="rank-cell"><span class="rank-badge"><%= player.ranking %></span></td>
-                    <td><%= link_to player.name, player_path(player), class: "player-link" %></td>
+                    <td>
+                    <a href="#" 
+                    class="player-link"
+                    data-controller="modal"
+                    data-action="modal#open"
+                    data-modal-id-value="<%= player.id %>"
+                    data-modal-name-value="<%= player.name %>"
+                    data-modal-ranking-value="<%= player.ranking %>"
+                    data-modal-country-value="<%= player.country %>"
+                    data-modal-flag-value="<%= country_flag_emoji(player.country) %>"
+                    data-modal-win-rate-value="<%= player.win_rate %>"
+                    data-modal-recent-form-value="<%= player.recent_form %>">
+                    <%= player.name %>
+                  </a>
+                    </td>
                     <td>
                       <div class="country-cell">
                         <% if player.country.present? %>
@@ -111,6 +139,43 @@
               </tbody>
             </table>
           </turbo-frame>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Player Modal -->
+<div id="playerModal" class="modal">
+  <div class="modal-content">
+    <span class="close-button">&times;</span>
+    <div class="modal-header">
+      <h2 id="playerName" class="modal-title"></h2>
+    </div>
+    <div class="modal-body">
+      <div class="player-quick-stats">
+        <div class="stat-row">
+          <div class="stat-label">Ranking:</div>
+          <div id="playerRanking" class="stat-value"></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label">Country:</div>
+          <div id="playerCountry" class="stat-value"></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label">Win Rate:</div>
+          <div id="playerWinRate" class="stat-value">78%</div>
+        </div>
+      </div>
+      
+      <div class="recent-form">
+        <h3>Recent Form</h3>
+        <div class="form-indicators">
+          <span class="form-indicator win">W</span>
+          <span class="form-indicator win">W</span>
+          <span class="form-indicator loss">L</span>
+          <span class="form-indicator win">W</span>
+          <span class="form-indicator loss">L</span>
         </div>
       </div>
     </div>
@@ -354,6 +419,147 @@
   .btn-primary:hover {
     background-color: #2563eb;
     border-color: #2563eb;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.3s;
+  }
+  
+  .modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 0;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  .close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+  }
+  
+  .close-button:hover,
+  .close-button:focus {
+    color: #000;
+    text-decoration: none;
+  }
+  
+  .modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .modal-title {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #2c3e50;
+  }
+  
+  .modal-body {
+    padding: 1.5rem;
+  }
+
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e9ecef;
+    text-align: right;
+  }
+  
+  .player-quick-stats {
+    margin-bottom: 1.5rem;
+  }
+  
+  .stat-row {
+    display: flex;
+    margin-bottom: 0.75rem;
+  }
+  
+  .stat-label {
+    font-weight: 500;
+    color: #64748b;
+    width: 120px;
+  }
+  
+  .stat-value {
+    color: #334155;
+  }
+  
+  .recent-form h3 {
+    font-size: 1rem;
+    color: #64748b;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  
+  .form-indicators {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .form-indicator {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  
+  .form-indicator.win {
+    background-color: #22c55e;
+    color: white;
+  }
+  
+  .form-indicator.loss {
+    background-color: #ef4444;
+    color: white;
+  }
+  
+  .view-profile-btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+  
+  .view-profile-btn:hover {
+    background-color: #2563eb;
   }
 </style>
 <% end %>
