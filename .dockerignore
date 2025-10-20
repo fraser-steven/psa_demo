@@ -1,51 +1,33 @@
-# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+# Ignore version control files
+.git
+.gitignore
+.github
 
-# Ignore git directory.
-/.git/
-/.gitignore
+# Ignore development environment files
+.env
+.env.*
 
-# Ignore bundler config.
-/.bundle
+# Ignore log files and temp files
+log/*
+tmp/*
+!log/.keep
+!tmp/.keep
 
-# Ignore all environment files.
-/.env*
+# Ignore storage files
+storage/*
+!storage/.keep
 
-# Ignore all default key files.
-/config/master.key
-/config/credentials/*.key
+# Ignore database dumps
+*.dump
 
-# Ignore all logfiles and tempfiles.
-/log/*
-/tmp/*
-!/log/.keep
-!/tmp/.keep
+# Ignore node modules and yarn files
+node_modules
+yarn-error.log
 
-# Ignore pidfiles, but keep the directory.
-/tmp/pids/*
-!/tmp/pids/.keep
+# Ignore test files
+spec
+test
 
-# Ignore storage (uploaded files in development and any SQLite databases).
-/storage/*
-!/storage/.keep
-/tmp/storage/*
-!/tmp/storage/.keep
-
-# Ignore assets.
-/node_modules/
-/app/assets/builds/*
-!/app/assets/builds/.keep
-/public/assets
-
-# Ignore CI service files.
-/.github
-
-# Ignore Kamal files.
-/config/deploy*.yml
-/.kamal
-
-# Ignore development files
-/.devcontainer
-
-# Ignore Docker-related files
-/.dockerignore
-/Dockerfile*
+# Ignore system files
+.DS_Store
+*.swp
