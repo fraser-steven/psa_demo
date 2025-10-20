@@ -1,23 +1,14 @@
-#!/bin/bash
-set -e
+#!/bin/bash -e
 
-# Remove a potentially pre-existing server.pid for Rails
-rm -f /rails/tmp/pids/server.pid
-
-# If running the rails server, prepare the DB
-if [ "${1}" == "./bin/rails" ] && [ "${2}" == "server" ]; then
-  # Wait for PostgreSQL to be available
-  until pg_isready -h $DATABASE_HOST -p $DATABASE_PORT -U $DATABASE_USER
-  do
-    echo "Waiting for PostgreSQL to be ready..."
-    sleep 2
-  done
-  
-  # Prepare the database
-  ./bin/rails db:prepare
-  
-  echo "Database is ready!"
+# Enable jemalloc for reduced memory usage and latency.
+if [ -z "${LD_PRELOAD+x}" ]; then
+    LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
+    export LD_PRELOAD
 fi
 
-# Execute the command
-exec "$@"
+# If running the rails server then create or migrate existing database
+if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"
